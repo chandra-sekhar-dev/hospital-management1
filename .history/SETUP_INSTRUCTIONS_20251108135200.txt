@@ -1,0 +1,246 @@
+====================================================================
+   CAREFLOW HOSPITAL MANAGEMENT SYSTEM - SETUP INSTRUCTIONS
+====================================================================
+
+📦 WHAT'S INCLUDED:
+- Complete FastAPI backend with MongoDB
+- React frontend with modern UI
+- All source code and configuration files
+- Comprehensive README.md
+
+====================================================================
+🚀 QUICK START GUIDE
+====================================================================
+
+STEP 1: EXTRACT THE ZIP FILE
+-----------------------------
+Unzip careflow-hospital-management.zip to your desired location
+
+
+STEP 2: INSTALL PREREQUISITES
+-----------------------------
+Make sure you have installed:
+✓ Python 3.8 or higher
+✓ Node.js 16 or higher  
+✓ MongoDB (local or cloud connection)
+✓ Yarn package manager (npm install -g yarn)
+
+
+STEP 3: BACKEND SETUP
+-----------------------------
+cd backend
+
+# Install Python dependencies
+pip install -r requirements.txt
+
+# Edit .env file with your MongoDB connection
+# Update these values:
+MONGO_URL="mongodb://localhost:27017"
+DB_NAME="hospital_db"
+SECRET_KEY="your-secret-key-here"
+CORS_ORIGINS="*"
+
+# Start the backend server
+uvicorn server:app --reload --host 0.0.0.0 --port 8001
+
+✓ Backend will run at: http://localhost:8001
+
+
+STEP 4: FRONTEND SETUP
+-----------------------------
+cd frontend
+
+# Install dependencies
+yarn install
+
+# Edit .env file
+# Update this value:
+REACT_APP_BACKEND_URL=http://localhost:8001
+
+# Start the development server
+yarn start
+
+✓ Frontend will run at: http://localhost:3000
+
+
+STEP 5: ACCESS THE APPLICATION
+-----------------------------
+Open your browser and go to: http://localhost:3000
+
+1. Click "Get Started"
+2. Register a new user (choose role: admin/doctor/receptionist/lab_technician)
+3. Login with your credentials
+4. Start using the system!
+
+
+====================================================================
+👥 USER ROLES
+====================================================================
+
+ADMIN
+- View system dashboard and statistics
+- Access all patient and appointment data
+- Monitor billing and operations
+
+DOCTOR  
+- View assigned appointments
+- Create prescriptions for patients
+- Access patient medical records
+- Update appointment status
+
+RECEPTIONIST
+- Register new patients
+- Schedule appointments with doctors
+- Create and manage billing
+- Front desk operations
+
+LAB TECHNICIAN
+- Create lab reports for patients
+- Manage different test types
+- View patient lab history
+
+
+====================================================================
+🔧 TROUBLESHOOTING
+====================================================================
+
+Issue: Backend won't start
+Solution: 
+- Ensure MongoDB is running
+- Check .env file configuration
+- Verify port 8001 is available
+
+Issue: Frontend shows errors
+Solution:
+- Make sure backend is running first
+- Run: yarn install again
+- Clear browser cache
+- Check REACT_APP_BACKEND_URL in .env
+
+Issue: Login not working
+Solution:
+- Clear browser localStorage
+- Register a new user
+- Check backend logs for errors
+
+
+====================================================================
+📚 API DOCUMENTATION
+====================================================================
+
+All API endpoints are prefixed with /api
+
+Authentication:
+POST /api/auth/register - Register new user
+POST /api/auth/login - Login user
+
+Patients:
+GET  /api/patients - List all patients
+POST /api/patients - Register new patient
+GET  /api/patients/{id} - Get patient details
+PUT  /api/patients/{id} - Update patient
+
+Appointments:
+GET  /api/appointments - List appointments
+POST /api/appointments - Schedule appointment
+PUT  /api/appointments/{id} - Update appointment
+
+Prescriptions:
+GET  /api/prescriptions - List prescriptions
+POST /api/prescriptions - Create prescription
+
+Lab Reports:
+GET  /api/lab-reports - List reports
+POST /api/lab-reports - Create report
+
+Billing:
+GET  /api/billing - List bills
+POST /api/billing - Create bill
+
+Dashboard:
+GET  /api/dashboard/stats - Get statistics
+GET  /api/doctors - List all doctors
+
+
+====================================================================
+🎯 HACKATHON DEMO TIPS
+====================================================================
+
+1. Start with the landing page - show the modern UI design
+2. Register users with different roles to demonstrate role-based access
+3. Show the receptionist workflow: register patient → schedule appointment → create bill
+4. Show the doctor workflow: view appointments → create prescription
+5. Show the lab technician: create lab report
+6. Show admin dashboard with real-time statistics
+7. Highlight the API endpoints with curl/Postman examples
+
+
+====================================================================
+📁 PROJECT STRUCTURE
+====================================================================
+
+careflow-hospital-management/
+├── backend/
+│   ├── server.py          # Main FastAPI application
+│   ├── .env              # Environment variables
+│   └── requirements.txt  # Python dependencies
+│
+├── frontend/
+│   ├── src/
+│   │   ├── pages/        # Dashboard components
+│   │   ├── components/   # UI components
+│   │   ├── App.js       # Main React app
+│   │   └── App.css      # Styles
+│   ├── public/
+│   ├── package.json     # Node dependencies
+│   └── .env            # Frontend environment
+│
+└── README.md            # Detailed documentation
+
+
+====================================================================
+🌟 FEATURES SHOWCASE
+====================================================================
+
+✓ Complete CRUD operations for all modules
+✓ JWT-based authentication
+✓ Role-based access control (4 user types)
+✓ Real-time dashboard analytics
+✓ Modern, responsive UI design
+✓ Secure password hashing
+✓ Professional healthcare theme
+✓ MongoDB for flexible data storage
+✓ RESTful API architecture
+
+
+====================================================================
+📞 SUPPORT
+====================================================================
+
+For issues or questions:
+- Check the README.md for detailed documentation
+- Review the troubleshooting section above
+- Ensure all prerequisites are installed correctly
+
+
+====================================================================
+✅ VERIFICATION CHECKLIST
+====================================================================
+
+Before presenting:
+□ MongoDB is running
+□ Backend server started successfully (port 8001)
+□ Frontend server started successfully (port 3000)
+□ Can access landing page in browser
+□ Can register new users
+□ Can login with registered credentials
+□ Dashboard loads for each role
+□ All APIs respond correctly
+
+
+====================================================================
+
+Good luck with your hackathon! 🏆
+
+Built with ❤️ for Modern Healthcare
+====================================================================
